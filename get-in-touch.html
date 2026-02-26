@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get in Touch | Contact Form</title>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MB3FPRDN');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google Fonts — matching blog template -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       MONOCHROME DESIGN SYSTEM (blog-template match)
+       ============================================ */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-tertiary: #f0f1f3;
+      --bg-dark: #1a1a1a;
+      --accent: #000000;
+      --accent-soft: #333333;
+      --text-primary: #0d0d0d;
+      --text-secondary: #4a4a4a;
+      --text-muted: #8c8c8c;
+      --border-color: #e0e0e0;
+      --border-dark: #d0d0d0;
+      --success: #2a7d4f;
+      --error: #b03030;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ============================================
+       PAGE LAYOUT
+       ============================================ */
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    /* Subtle grid background */
+    .page-wrap::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================
+       FORM CARD
+       ============================================ */
+    .form-card {
+      width: min(780px, 100%);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 0;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.06);
+    }
+
+    /* ============================================
+       CARD HEADER
+       ============================================ */
+    .card-header {
+      padding: 2rem 2.5rem 1.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .form-headline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-subhead {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 480px;
+    }
+
+    /* ============================================
+       TOAST / NOTIFICATIONS
+       ============================================ */
+    .toast {
+      margin: 0 2.5rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: none;
+      margin-top: -0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .toast.show {
+      display: block;
+      animation: slideIn 0.25s ease;
+    }
+
+    .toast.success {
+      background: #f0faf4;
+      border-color: #c6e9d4;
+      color: var(--success);
+    }
+
+    .toast.error {
+      background: #fdf2f2;
+      border-color: #e8c4c4;
+      color: var(--error);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================
+       FORM BODY
+       ============================================ */
+    .form-body {
+      padding: 2rem 2.5rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .field-grid.two-col {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .field-group label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      transition: all 0.2s ease;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+    }
+
+    .field-group input::placeholder,
+    .field-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a4a4a' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    /* ============================================
+       ACTIONS BAR
+       ============================================ */
+    .actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem 2.5rem;
+      border-top: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .actions-buttons {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .btn:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--border-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-color: var(--bg-dark);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2.5rem;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      border-radius: 0 0 16px 16px;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-logo {
+      width: 42px;
+      height: 42px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .footer-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .footer-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-link {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .footer-link:hover {
+      background: var(--bg-primary);
+      border-color: var(--border-dark);
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 640px) {
+      .page-wrap {
+        padding: 1rem;
+      }
+
+      .card-header,
+      .form-body,
+      .actions-bar,
+      .form-footer {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      .toast {
+        margin-left: 1.5rem;
+        margin-right: 1.5rem;
+      }
+
+      .field-grid.two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .actions-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB3FPRDN"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="page-wrap">
+    <div class="form-card">
+
+      <!-- ============================================
+           HEADER
+           ============================================ -->
+      <div class="card-header">
+        <div class="header-top">
+          <div class="header-left">
+            <h1 class="form-headline">Let's Start a Conversation</h1>
+            <p class="form-subhead">Tell us about your project and budget. We'll get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast notification -->
+      <div id="toast" class="toast"></div>
+
+      <!-- ============================================
+           FORM
+           ============================================ -->
+      <form id="contactForm" novalidate>
+        
+        <div class="form-body">
+          <div class="field-grid">
+            
+            <!-- Budget Dropdown -->
+            <div class="field-group">
+              <label for="budget">Project Budget</label>
+              <select id="budget" name="budget" required>
+                <option value="">Select your budget range</option>
+                <option value="<$5K">Less than $5,000</option>
+                <option value="$5K-$10K">$5,000 - $10,000</option>
+                <option value="$10K-$25K">$10,000 - $25,000</option>
+                <option value="$25K-$50K">$25,000 - $50,000</option>
+                <option value="$50K-$100K">$50,000 - $100,000</option>
+                <option value="$100K+">$100,000+</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="field-grid">
+            
+            <!-- Company -->
+            <div class="field-group">
+              <label for="company">Company Name</label>
+              <input id="company" name="company" type="text" placeholder="Acme Corporation" required />
+            </div>
+
+          </div>
+
+          <div class="field-grid">
+            
+            <!-- Email -->
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="john@acme.com" required />
+            </div>
+
+            <!-- Company URL -->
+            <div class="field-group">
+              <label for="companyUrl">Company Website</label>
+              <input id="companyUrl" name="companyUrl" type="url" placeholder="https://www.acme.com" required />
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="actions-bar">
+          <div class="actions-buttons">
+            <button type="submit" class="btn primary" id="submitBtn">Submit</button>
+          </div>
+        </div>
+
+        <!-- Hidden tracking fields -->
+        <input type="hidden" name="session_id" id="session_id" />
+        <input type="hidden" name="submitted_at" id="submitted_at" />
+      </form>
+
+      <!-- ============================================
+           FOOTER
+           ============================================ -->
+      <div class="form-footer">
+        <div class="footer-brand">
+          <div class="footer-logo">I</div>
+          <div>
+            <div class="footer-name">Imapro</div>
+            <div class="footer-role">Digital Solutions</div>
+          </div>
+        </div>
+        <a href="https://imapro.in" target="_blank" rel="noopener" class="footer-link">imapro.in</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================
+       JAVASCRIPT — Form logic
+       ============================================ -->
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const form = $("contactForm");
+    const submitBtn = $("submitBtn");
+    const toast = $("toast");
+
+    // Session ID for tracking
+    const sessionId = (crypto?.randomUUID?.() || ("sess_" + Math.random().toString(16).slice(2)));
+    $("session_id").value = sessionId;
+
+    // ============================================
+    // GTM TRACKING - Form View Event
+    // ============================================
+    window.dataLayer = window.dataLayer || [];
+    
+    // Track form view on page load
+    window.dataLayer.push({
+      'event': 'form_view',
+      'form_name': 'contact_form',
+      'form_id': 'contactForm',
+      'session_id': sessionId,
+      'page_url': location.href,
+      'timestamp': new Date().toISOString()
+    });
+
+    // Form submission
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideToast();
+
+      // Track form submit attempt
+      window.dataLayer.push({
+        'event': 'form_submit_attempt',
+        'form_name': 'contact_form',
+        'session_id': sessionId,
+        'timestamp': new Date().toISOString()
+      });
+
+      // Validate all required fields
+      const requiredInputs = Array.from(form.querySelectorAll("[required]"));
+      for (const el of requiredInputs) {
+        if (!el.checkValidity()) {
+          el.reportValidity();
+          showToast("Please complete all required fields.", "error");
+          
+          // Track validation error
+          window.dataLayer.push({
+            'event': 'form_validation_error',
+            'form_name': 'contact_form',
+            'error_field': el.name || el.id,
+            'session_id': sessionId,
+            'timestamp': new Date().toISOString()
+          });
+          
+          return;
+        }
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      const payload = collectPayload();
+
+      // ─── SET YOUR ENDPOINT HERE ───
+      const ENDPOINT_URL = "";
+      // ──────────────────────────────
+
+      try {
+        if (ENDPOINT_URL) {
+          const res = await fetch(ENDPOINT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("Request failed with status " + res.status);
+        } else {
+          console.log("Contact form payload (demo — no endpoint set):", payload);
+        }
+
+        // Track successful form submission
+        window.dataLayer.push({
+          'event': 'form_submit_success',
+          'form_name': 'contact_form',
+          'form_data': {
+            'budget': payload.budget,
+            'company': payload.company,
+            'email': payload.email,
+            'company_url': payload.companyUrl
+          },
+          'session_id': sessionId,
+          'timestamp': new Date().toISOString()
+        });
+
+        showToast("Form submitted successfully! We'll get back to you within 24 hours.", "success");
+        submitBtn.textContent = "Submitted ✓";
+        
+        // Show additional confirmation message
+        setTimeout(() => {
+          showToast("Thank you for reaching out! Your information has been received.", "success");
+        }, 3000);
+        
+        // Optional: Reset form after successful submission
+        // form.reset();
+      } catch (e) {
+        console.error(e);
+        
+        // Track submission error
+        window.dataLayer.push({
+          'event': 'form_submit_error',
+          'form_name': 'contact_form',
+          'error_message': e.message,
+          'session_id': sessionId,
+          'timestamp': new Date().toISOString()
+        });
+        
+        showToast("Submission failed. Please try again or contact us directly.", "error");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    });
+
+    function collectPayload() {
+      const fd = new FormData(form);
+      const obj = {};
+      for (const [k, v] of fd.entries()) obj[k] = String(v || "").trim();
+      
+      // Add timestamp
+      const now = new Date().toISOString();
+      $("submitted_at").value = now;
+      obj.submitted_at = now;
+      
+      obj._meta = {
+        page_url: location.href,
+        captured_at_iso: now
+      };
+      return obj;
+    }
+
+    function showToast(msg, type) {
+      toast.textContent = msg;
+      toast.className = "toast show" + (type ? " " + type : "");
+    }
+
+    function hideToast() {
+      toast.className = "toast";
+      toast.textContent = "";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-MB3FPRDN');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Unlock Your Strategy Session</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff;
+      --bg2: #f8f9fa;
+      --bg3: #f0f1f3;
+      --dark: #1a1a1a;
+      --dark2: #333;
+      --t1: #0d0d0d;
+      --t2: #4a4a4a;
+      --t3: #8c8c8c;
+      --line: #e0e0e0;
+      --line2: #d0d0d0;
+      --ok: #1a7a3a;
+      --ok-bg: #eef8f2;
+      --ok-line: #c6e9d4;
+      --err: #b03030;
+      --err-bg: #fdf2f2;
+      --warn-bg: #fef9ee;
+      --warn-line: #e8d9b0;
+      --warn-t: #8a6d2b;
+      --gold: #b8960c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--t1);
+      line-height: 1.6;
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══ MOBILE-FIRST: Native app feel ═══ */
+    .page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Progress — thicker, more visible on mobile */
+    .m-progress {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--bg3);
+    }
+
+    .m-progress-track {
+      height: 4px;
+      background: var(--bg3);
+    }
+
+    .m-progress-fill {
+      height: 100%;
+      background: var(--dark);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .m-progress-fill.gold {
+      background: var(--gold);
+    }
+
+    .m-progress-label {
+      padding: 0.6rem 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--t2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .m-progress-step {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Header — larger, breathable on mobile */
+    .hdr {
+      padding: 1.25rem 1.25rem 0.75rem;
+    }
+
+    .hdr h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--t1);
+    }
+
+    .capacity {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      padding: 0.25rem 0.65rem;
+      background: var(--bg3);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--t3);
+    }
+
+    .capacity-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--ok);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    /* Toast — readable on mobile */
+    .toast {
+      margin: 0 1.25rem 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .toast.on {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .toast.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: var(--ok);
+    }
+
+    .toast.bad {
+      background: var(--err-bg);
+      border: 1px solid #e8c4c4;
+      color: var(--err);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(-4px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* Form body — more generous padding */
+    .body {
+      padding: 0.5rem 1.25rem 1.25rem;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.on {
+      display: block;
+      animation: stepIn 0.3s ease;
+    }
+
+    @keyframes stepIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .step-label {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--t2);
+      margin-bottom: 1.15rem;
+    }
+
+    /* ═══ FIELD GROUPS — Mobile-friendly spacing & sizes ═══ */
+    .fg {
+      margin-bottom: 1.1rem;
+    }
+
+    .fg label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--t1);
+      margin-bottom: 0.4rem;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--t3);
+      margin-top: 0.3rem;
+      line-height: 1.4;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg2);
+      color: var(--t1);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--t3);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--dark);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238c8c8c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Tiers — larger touch targets on mobile */
+    .tiers {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .tier {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 56px;
+    }
+
+    .tier:active {
+      transform: scale(0.985);
+    }
+
+    .tier.dim {
+      opacity: 0.5;
+    }
+
+    .tier.sel {
+      border-color: var(--dark);
+      background: var(--bg2);
+    }
+
+    .tier.sel.dim {
+      border-color: var(--err);
+      opacity: 0.75;
+    }
+
+    .tier input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .tier-dot {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--line2);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .tier.sel .tier-dot {
+      border-color: var(--dark);
+      background: var(--dark);
+    }
+
+    .tier.sel.dim .tier-dot {
+      border-color: var(--err);
+      background: var(--err);
+    }
+
+    .tier.sel .tier-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .tier-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tier-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tier-local {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--t1);
+    }
+
+    .tier-usd {
+      font-size: 0.78rem;
+      color: var(--t3);
+      font-weight: 500;
+    }
+
+    .tier-desc {
+      font-size: 0.78rem;
+      color: var(--t3);
+      line-height: 1.35;
+      margin-top: 0.1rem;
+    }
+
+    .tier-tag {
+      position: absolute;
+      top: -1px;
+      right: 8px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .tier-tag.nope {
+      background: var(--bg3);
+      color: var(--t3);
+      border: 1px solid var(--line);
+      border-top: none;
+    }
+
+    .tier-tag.top {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .redir {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--warn-t);
+      line-height: 1.45;
+      display: none;
+    }
+
+    .redir.on {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .info {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--t3);
+      line-height: 1.45;
+    }
+
+    .info strong {
+      color: var(--t2);
+    }
+
+    /* Spacer: hidden on mobile, used on desktop only */
+    .spacer {
+      display: none;
+    }
+
+    /* Button bar — flows naturally after content, not stuck at bottom */
+    .actions {
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.9rem 1.15rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--line2);
+      background: var(--bg);
+      color: var(--t1);
+      cursor: pointer;
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 52px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-back {
+      padding: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .btn-back svg {
+      width: 20px;
+      height: 20px;
+      color: var(--t2);
+    }
+
+    .btn-next {
+      flex: 1;
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .btn-next:active {
+      background: var(--dark2);
+    }
+
+    .btn-next svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-next.gold {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-back.hide {
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      flex-shrink: 0;
+    }
+
+    /* Footer — pinned to bottom on mobile */
+    .foot {
+      padding: 0.6rem 1.25rem;
+      padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+      background: var(--bg2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .foot-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .foot-logo {
+      width: 24px;
+      height: 24px;
+      background: var(--dark);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.65rem;
+      color: #fff;
+    }
+
+    .foot-name {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--t1);
+    }
+
+    .foot-role {
+      font-size: 0.65rem;
+      color: var(--t3);
+    }
+
+    .foot a {
+      font-size: 0.72rem;
+      color: var(--t3);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Success */
+    .success-view {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.25rem 2rem;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+      min-height: 70dvh;
+    }
+
+    .success-view.on {
+      display: flex;
+      animation: stepIn 0.4s ease;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--ok);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .success-icon svg {
+      width: 24px;
+      height: 24px;
+      color: #fff;
+    }
+
+    .success-view h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--t1);
+      margin-bottom: 0.4rem;
+    }
+
+    .success-view p {
+      font-size: 0.92rem;
+      color: var(--t2);
+      line-height: 1.55;
+      max-width: 380px;
+      margin: 0 auto 1rem;
+    }
+
+    .success-steps {
+      display: grid;
+      gap: 0.6rem;
+      text-align: left;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .success-step {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+
+    .success-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--t2);
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    .success-step-text {
+      font-size: 0.88rem;
+      color: var(--t2);
+      line-height: 1.45;
+    }
+
+    .success-step-text strong {
+      color: var(--t1);
+    }
+
+    .step-hint {
+      display: none;
+    }
+
+    /* Desktop progress */
+    .d-progress-bar {
+      display: none;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lk {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .lk-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--t3);
+    }
+
+    .lk-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .lk-name {
+      font-size: 0.63rem;
+      font-weight: 600;
+      color: var(--t3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+      white-space: nowrap;
+    }
+
+    .lk-line {
+      flex: 1;
+      height: 2px;
+      background: var(--line);
+      margin-bottom: 1rem;
+      min-width: 12px;
+      transition: background 0.35s;
+    }
+
+    .lk.now .lk-icon {
+      border-color: var(--dark);
+      background: var(--dark);
+      color: #fff;
+      box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+    }
+
+    .lk.now .lk-name {
+      color: var(--t1);
+      font-weight: 700;
+    }
+
+    .lk.done .lk-icon {
+      border-color: var(--ok);
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .lk.done .lk-name {
+      color: var(--ok);
+    }
+
+    .lk-line.done {
+      background: var(--ok);
+    }
+
+    .lk.last.now .lk-icon {
+      border-color: var(--gold);
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 150, 12, 0.12);
+    }
+
+    .lk.last.now .lk-name {
+      color: var(--gold);
+    }
+
+    .lk.broke .lk-icon {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .lk.broke .lk-name {
+      color: var(--err);
+    }
+
+    .lk-line.broke {
+      background: var(--err);
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.18)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    .lk.pop .lk-icon {
+      animation: pop 0.35s ease;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      25% {
+        transform: translateX(-3px)
+      }
+
+      75% {
+        transform: translateX(3px)
+      }
+    }
+
+    .lk.shk .lk-icon {
+      animation: shake 0.35s ease;
+    }
+
+    /* ═══ DESKTOP — Override back to refined desktop sizes ═══ */
+    @media(min-width:520px) {
+      body {
+        background: var(--bg2);
+      }
+
+      .page {
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .card {
+        max-width: 680px;
+        border-radius: 20px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 32px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        flex: none;
+      }
+
+      .m-progress {
+        display: none !important;
+      }
+
+      .d-progress-bar {
+        display: flex !important;
+      }
+
+      .spacer {
+        display: block;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .success-view {
+        min-height: auto;
+      }
+
+      .actions {
+        position: static;
+        padding: 1.25rem 2rem 0.5rem;
+      }
+
+      .step-hint {
+        display: block;
+        text-align: center;
+        font-size: 0.65rem;
+        color: var(--t3);
+        margin-top: 0.5rem;
+        padding: 0 2rem 1rem;
+      }
+
+      .hdr {
+        padding: 1.5rem 2rem 1.25rem;
+      }
+
+      .hdr h1 {
+        font-size: 1.25rem;
+      }
+
+      .body {
+        padding: 0 2rem 1.5rem;
+      }
+
+      .fg {
+        margin-bottom: 1rem;
+      }
+
+      .fg label {
+        font-size: 0.76rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .hint {
+        font-size: 0.64rem;
+        margin-top: 0.2rem;
+      }
+
+      .step-label {
+        font-size: 0.9rem;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.625rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      input,
+      select,
+      textarea {
+        padding: 0.8rem 0.875rem;
+      }
+
+      textarea {
+        min-height: 100px;
+      }
+
+      .row.cols {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.8rem 1.25rem;
+        font-size: 0.88rem;
+        min-height: auto;
+      }
+
+      .btn-next {
+        flex: none;
+        min-width: 200px;
+      }
+
+      .foot {
+        padding: 0.875rem 2rem;
+        padding-bottom: 0.875rem;
+        margin-top: 0;
+      }
+
+      .foot-logo {
+        width: 26px;
+        height: 26px;
+        font-size: 0.7rem;
+        border-radius: 7px;
+      }
+
+      .foot-name {
+        font-size: 0.75rem;
+      }
+
+      .foot-role {
+        font-size: 0.62rem;
+      }
+
+      .foot a {
+        font-size: 0.72rem;
+      }
+
+      .toast {
+        margin: 0 2rem 0.5rem;
+        font-size: 0.76rem;
+        padding: 0.5rem 0.8rem;
+        border-radius: 10px;
+      }
+
+      .success-view {
+        padding: 3rem 2rem 2.5rem;
+      }
+
+      .success-view h2 {
+        font-size: 1.1rem;
+      }
+
+      .success-view p {
+        font-size: 0.8rem;
+      }
+
+      .success-step-text {
+        font-size: 0.75rem;
+      }
+
+      .success-step-num {
+        width: 20px;
+        height: 20px;
+        font-size: 0.55rem;
+      }
+
+      .success-icon {
+        width: 50px;
+        height: 50px;
+      }
+
+      .tier {
+        padding: 0.875rem 1rem;
+        gap: 0.75rem;
+        border-radius: 14px;
+        min-height: auto;
+      }
+
+      .tier-dot {
+        width: 18px;
+        height: 18px;
+      }
+
+      .tier-dot::after {
+        width: 7px !important;
+        height: 7px !important;
+      }
+
+      .tier-local {
+        font-size: 0.88rem;
+      }
+
+      .tier-usd {
+        font-size: 0.72rem;
+      }
+
+      .tier-desc {
+        font-size: 0.72rem;
+      }
+
+      .tier-tag {
+        font-size: 0.5rem;
+        padding: 0.1rem 0.4rem;
+      }
+
+      .tiers {
+        gap: 0.5rem;
+      }
+
+      .redir {
+        font-size: 0.74rem;
+        padding: 0.5rem 0.8rem;
+        border-radius: 10px;
+      }
+
+      .info {
+        font-size: 0.72rem;
+        padding: 0.5rem 0.8rem;
+        border-radius: 10px;
+      }
+
+      .m-progress-label {
+        font-size: 0.65rem;
+        padding: 0.45rem 1.25rem;
+      }
+
+      .capacity {
+        font-size: 0.6rem;
+        padding: 0.18rem 0.5rem;
+        margin-top: 0.35rem;
+      }
+
+      .capacity-dot {
+        width: 5px;
+        height: 5px;
+      }
+    }
+
+    @media(min-width:680px) {
+      .hdr h1 {
+        font-size: 1.3rem;
+      }
+
+      .d-progress-bar {
+        padding: 1.5rem 2.25rem;
+      }
+
+      .lk-icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .hdr {
+        padding: 2rem 2.25rem 1.5rem;
+      }
+
+      .body {
+        padding: 0 2.25rem 1.75rem;
+      }
+
+      .actions {
+        padding: 1.25rem 2.25rem 0.5rem;
+      }
+
+      .step-hint {
+        padding: 0 2.25rem 1rem;
+      }
+
+      .foot {
+        padding: 1rem 2.25rem;
+      }
+
+      .toast {
+        margin: 0 2.25rem 0.5rem;
+      }
+    }
+  </style>
+  <style>
+    /* Keep Mautic helper/error messages consistent with the new UI */
+    .mauticform-error,
+    .mauticform-message {
+      margin: 0 1.25rem 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .mauticform-error.on {
+      display: block;
+      background: var(--err-bg);
+      border: 1px solid #e8c4c4;
+      color: var(--err);
+    }
+
+    .mauticform-message.on {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: var(--ok);
+    }
+
+    .mauticform-errormsg {
+      display: none;
+    }
+
+    /* Hide the original budget select + original submit row (we drive submission via the CTA button) */
+    #mauticform_adform_budget_tier {
+      display: none;
+    }
+
+    #mauticform_adform_submit {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB3FPRDN" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <div class="page">
+    <div class="card">
+
+      <!-- Mobile progress -->
+      <div class="m-progress" id="mProgress">
+        <div class="m-progress-track">
+          <div class="m-progress-fill" id="mFill" style="width:25%"></div>
+        </div>
+        <div class="m-progress-label"><span class="m-progress-step" id="mStepName">Step 1 · You</span><span
+            class="m-progress-count" id="mStepCount">1 of 4</span></div>
+      </div>
+
+      <!-- Desktop progress -->
+      <div class="d-progress-bar" id="dProgress">
+        <div class="lk now" data-lk="0">
+          <div class="lk-icon">1</div><span class="lk-name">You</span>
+        </div>
+        <div class="lk-line" data-ln="0"></div>
+        <div class="lk" data-lk="1">
+          <div class="lk-icon">2</div><span class="lk-name">Goals</span>
+        </div>
+        <div class="lk-line" data-ln="1"></div>
+        <div class="lk" data-lk="2">
+          <div class="lk-icon">3</div><span class="lk-name">Budget</span>
+        </div>
+        <div class="lk-line" data-ln="2"></div>
+        <div class="lk last" data-lk="3">
+          <div class="lk-icon">4</div><span class="lk-name">Contact</span>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <div class="hdr" id="hdr">
+        <h1 id="headline">Four honest answers. If we're a fit, you get a strategy call.</h1>
+        <div class="capacity"><span class="capacity-dot"></span> Accepting 3–4 new clients</div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+
+      <div class="mauticform_wrapper" id="mauticform_wrapper_adform">
+        <form autocomplete="on" role="form" method="post" action="https://hub.xtrusio.org/form/submit?formId=1"
+          id="mauticform_adform" data-mautic-form="adform" enctype="multipart/form-data">
+
+          <!-- Mautic messages -->
+          <div class="mauticform-error" id="mauticform_adform_error"></div>
+          <div class="mauticform-message" id="mauticform_adform_message"></div>
+
+          <div class="mauticform-innerform">
+            <div class="body" id="formBody">
+
+              <section class="step on" data-step="1">
+                <div class="step-label">Let's start with you</div>
+                <div id="mauticform_adform_first_name" class="fg" data-validate="first_name"
+                  data-validation-type="text">
+                  <label id="mauticform_label_adform_first_name" for="mauticform_input_adform_first_name">First
+                    name</label>
+
+                  <input type="text" name="mauticform[first_name]" value="" id="mauticform_input_adform_first_name"
+                    placeholder="e.g. Ahmed" class="mauticform-input">
+
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+                <div id="mauticform_adform_business_identifier" class="fg" data-validate="business_identifier"
+                  data-validation-type="text">
+                  <label id="mauticform_label_adform_business_identifier"
+                    for="mauticform_input_adform_business_identifier">Business
+                    Identifier</label>
+
+                  <input type="text" name="mauticform[business_identifier]" value=""
+                    id="mauticform_input_adform_business_identifier" placeholder="https://yoursite.com · @yourbrand"
+                    class="mauticform-input">
+
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+              </section>
+
+              <section class="step" data-step="2">
+                <div class="step-label" id="stepLabel2">Tell us about your goals</div>
+                <div id="mauticform_adform_industry" class="fg" data-validate="industry" data-validation-type="select">
+                  <label id="mauticform_label_adform_industry" for="mauticform_input_adform_industry">Industry</label>
+                  <select name="mauticform[industry]" value="" id="mauticform_input_adform_industry"
+                    placeholder="Select" class="mauticform-selectbox">
+                    <option value="">Select</option>
+                    <option value="real_estate">Real estate</option>
+                    <option value="restaurant_fnb">Restaurant / F&amp;B</option>
+                    <option value="retail_ecommerce">Retail / E-commerce</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="education">Education</option>
+                    <option value="automotive">Automotive</option>
+                    <option value="professional_services">Professional services</option>
+                    <option value="construction_contracting">Construction / Contracting</option>
+                    <option value="finance_insurance">Finance / Insurance</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+                <div id="mauticform_adform_country" class="fg" data-validate="country" data-validation-type="select">
+                  <label id="mauticform_label_adform_country" for="mauticform_input_adform_country">Country</label>
+                  <select name="mauticform[country]" value="" id="mauticform_input_adform_country" placeholder="Select"
+                    class="mauticform-selectbox">
+                    <option value="">Select</option>
+                    <option value="bahrain">Bahrain</option>
+                    <option value="saudi_arabia">Saudi Arabia</option>
+                    <option value="uae">UAE</option>
+                    <option value="kuwait">Kuwait</option>
+                    <option value="oman">Oman</option>
+                    <option value="qatar">Qatar</option>
+                    <option value="usa">USA</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+                <div id="mauticform_adform_primary_objective" class="fg" data-validate="primary_objective"
+                  data-validation-type="select">
+                  <label id="mauticform_label_adform_primary_objective"
+                    for="mauticform_input_adform_primary_objective">Primary
+                    Objective</label>
+                  <select name="mauticform[primary_objective]" value="" id="mauticform_input_adform_primary_objective"
+                    placeholder="Select" class="mauticform-selectbox">
+                    <option value="">Select</option>
+                    <option value="revenue_and_leads">Revenue and leads</option>
+                    <option value="brand_authority">Brand authority</option>
+                    <option value="both_sales_first">Both — sales first</option>
+                    <option value="market_product_launch">Market / product launch</option>
+                  </select>
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+                <div id="mauticform_adform_timeline" class="fg" data-validate="timeline" data-validation-type="select">
+                  <label id="mauticform_label_adform_timeline" for="mauticform_input_adform_timeline">Timeline</label>
+                  <select name="mauticform[timeline]" value="" id="mauticform_input_adform_timeline"
+                    placeholder="Select" class="mauticform-selectbox">
+                    <option value="">Select</option>
+                    <option value="this_week">This week</option>
+                    <option value="within_30_days">Within 30 days</option>
+                    <option value="next_quarter">Next quarter</option>
+                    <option value="just_exploring">Just exploring</option>
+                  </select>
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+                <div id="mauticform_adform_past_efforts" class="fg" data-validate="past_efforts"
+                  data-validation-type="textarea">
+                  <label id="mauticform_label_adform_past_efforts" for="mauticform_input_adform_past_efforts">Past
+                    Efforts</label>
+
+                  <textarea name="mauticform[past_efforts]" id="mauticform_input_adform_past_efforts"
+                    class="mauticform-textarea"></textarea>
+
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+              </section>
+
+              <section class="step" data-step="3">
+                <div class="step-label" id="stepLabel3">Monthly marketing investment</div>
+
+                <!-- Budget UI (matches ad-form-v10), writes into the hidden Mautic field -->
+                <div class="tiers" role="radiogroup" aria-label="Budget tier">
+                  <label class="tier dim" data-tier="under1k">
+                    <input type="radio" name="budgetTierRadio" value="under1k" />
+                    <div class="tier-dot"></div>
+                    <div class="tier-info">
+                      <div class="tier-head"><span class="tier-local">Under 400 BHD</span><span class="tier-usd">Under
+                          $1,000 USD</span></div>
+                      <div class="tier-desc">You need a freelancer or DIY tools — not a strategy partner.</div>
+                    </div>
+                    <span class="tier-tag nope">Not a fit</span>
+                  </label>
+                  <label class="tier" data-tier="starter">
+                    <input type="radio" name="budgetTierRadio" value="starter" />
+                    <div class="tier-dot"></div>
+                    <div class="tier-info">
+                      <div class="tier-head"><span class="tier-local">400 – 1,100 BHD</span><span
+                          class="tier-usd">$1,000 – $3,000 USD</span></div>
+                      <div class="tier-desc">One channel, done right. Monthly reporting.</div>
+                    </div>
+                  </label>
+                  <label class="tier" data-tier="growth">
+                    <input type="radio" name="budgetTierRadio" value="growth" />
+                    <div class="tier-dot"></div>
+                    <div class="tier-info">
+                      <div class="tier-head"><span class="tier-local">1,100 – 3,000 BHD</span><span
+                          class="tier-usd">$3,000 – $8,000 USD</span></div>
+                      <div class="tier-desc">Multi-channel, weekly optimization, AI content.</div>
+                    </div>
+                    <span class="tier-tag top">Most common</span>
+                  </label>
+                  <label class="tier" data-tier="full">
+                    <input type="radio" name="budgetTierRadio" value="full" />
+                    <div class="tier-dot"></div>
+                    <div class="tier-info">
+                      <div class="tier-head"><span class="tier-local">3,000+ BHD</span><span class="tier-usd">$8,000+
+                          USD</span></div>
+                      <div class="tier-desc">Full program. Strategy + execution + AI tools.</div>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="redir" id="redir">Based on your budget, we're not the right fit right now.</div>
+
+                <!-- Original Mautic field kept for submission (hidden via CSS above) -->
+                <div id="mauticform_adform_budget_tier" class="fg" data-validate="budget_tier"
+                  data-validation-type="select">
+                  <label id="mauticform_label_adform_budget_tier" for="mauticform_input_adform_budget_tier">Budget
+                    Tier</label>
+                  <select name="mauticform[budget_tier]" value="" id="mauticform_input_adform_budget_tier"
+                    class="mauticform-selectbox">
+                    <option value=""></option>
+                    <option value="under1k">Under $1,000 USD</option>
+                    <option value="starter">$1,000 – $3,000 USD</option>
+                    <option value="growth">$3,000 – $8,000 USD</option>
+                    <option value="full">$8,000+ USD</option>
+                  </select>
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+              </section>
+
+              <section class="step" data-step="4">
+                <div class="step-label" id="stepLabel4">How do we reach you?</div>
+                <div id="mauticform_adform_whatsapp_number" class="fg" data-validate="whatsapp_number"
+                  data-validation-type="text">
+                  <label id="mauticform_label_adform_whatsapp_number"
+                    for="mauticform_input_adform_whatsapp_number">WhatsApp
+                    Number</label>
+
+                  <input type="text" name="mauticform[whatsapp_number]" value=""
+                    id="mauticform_input_adform_whatsapp_number" placeholder="+973 3XXXXXXX" class="mauticform-input">
+
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+                <div id="mauticform_adform_email" class="fg" data-validate="email" data-validation-type="email">
+                  <label id="mauticform_label_adform_email" for="mauticform_input_adform_email">Email</label>
+
+                  <input type="email" name="mauticform[email]" value="" id="mauticform_input_adform_email"
+                    placeholder="you@company.com" class="mauticform-input">
+
+                  <span class="mauticform-errormsg" style="display:none;">This is required.</span>
+                </div>
+                <div class="info"><strong>What happens next:</strong> We reply within 24 hours — either a calendar link
+                  or an honest "not the right fit."</div>
+              </section>
+
+            </div>
+          </div>
+
+          <!-- Original submit row kept (hidden) -->
+          <div id="mauticform_adform_submit" class="mauticform-row mauticform-button-wrapper mauticform-field-11">
+            <button class="btn btn-ghost mauticform-button" name="mauticform[submit]" value="1"
+              id="mauticform_input_adform_submit" type="submit">Submit</button>
+          </div>
+
+          <!-- Required hidden fields for Mautic -->
+          <input type="hidden" name="mauticform[formId]" id="mauticform_adform_id" value="1">
+          <input type="hidden" name="mauticform[return]" id="mauticform_adform_return" value="">
+          <input type="hidden" name="mauticform[formName]" id="mauticform_adform_name" value="adform">
+        </form>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- Button bar (drives steps + triggers real Mautic submit on last step) -->
+      <div class="actions" id="actionsBar">
+        <div class="btn-row">
+          <button type="button" class="btn btn-back hide" id="backBtn" aria-label="Go back">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" class="btn btn-next" id="nextBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2" width="16" height="16">
+              <path d="M17 11V7a5 5 0 00-10 0v4" />
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+            </svg>
+            Unlock Next
+          </button>
+        </div>
+      </div>
+      <div class="step-hint" id="stepHint">Step 1 of 4</div>
+
+      <!-- Footer -->
+      <div class="foot" id="foot">
+        <div class="foot-brand">
+          <div class="foot-logo">G</div>
+          <div>
+            <div class="foot-name">Gaurav Agarwal</div>
+            <div class="foot-role">AI Marketing Director</div>
+          </div>
+        </div>
+        <a href="https://gaurav.imapro.in" target="_blank" rel="noopener">gaurav.imapro.in</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function trackFormRound(roundNumber) {
+      window.dataLayer.push({
+        event: "form_step_view",
+        step_number: roundNumber
+      });
+    }
+
+    function trackFormComplete(totalSteps) {
+      window.dataLayer.push({
+        event: "form_complete",
+        total_steps_completed: totalSteps
+      });
+    }
+
+
+    // ===== Multi-step UI controller (keeps Mautic form + field names as-is) =====
+    const $ = (id) => document.getElementById(id);
+
+    const form = $("mauticform_adform");
+    const steps = Array.from(document.querySelectorAll(".step"));
+    const nextBtn = $("nextBtn");
+    const backBtn = $("backBtn");
+    const toastEl = $("toast");
+
+    const mFill = $("mFill");
+    const mStepName = $("mStepName");
+    const mStepCount = $("mStepCount");
+    const stepHint = $("stepHint");
+    const redir = $("redir");
+
+    const lks = document.querySelectorAll(".lk");
+    const lns = document.querySelectorAll(".lk-line");
+
+    const STEP_LABELS = ["You", "Goals", "Budget", "Contact"];
+    const SVG = {
+      check: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
+      x: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>'
+    };
+
+    let si = 0;
+    let selectedTier = "";
+
+    function showToast(msg, type) {
+      toastEl.textContent = msg;
+      toastEl.className = "toast on" + (type ? (" " + type) : "");
+    }
+    function hideToast() {
+      toastEl.className = "toast";
+      toastEl.textContent = "";
+    }
+
+    function updateMobileProgress() {
+      mFill.style.width = ((si + 1) / steps.length * 100) + "%";
+      mFill.classList.toggle("gold", si === steps.length - 1);
+      mStepName.textContent = "Step " + (si + 1) + " · " + STEP_LABELS[si];
+      mStepCount.textContent = (si + 1) + " of " + steps.length;
+    }
+
+    function render() {
+      steps.forEach((s, i) => s.classList.toggle("on", i === si));
+      backBtn.classList.toggle("hide", si === 0);
+      backBtn.disabled = (si === 0);
+      stepHint.textContent = "Step " + (si + 1) + " of " + steps.length;
+
+      // Desktop progress
+      lks.forEach((l, i) => {
+        l.classList.remove("now");
+        if (i < si) {
+          l.classList.add("done");
+          l.querySelector(".lk-icon").innerHTML = SVG.check;
+        } else {
+          l.classList.remove("done");
+          l.querySelector(".lk-icon").textContent = i + 1;
+        }
+        if (i === si) {
+          l.classList.add("now");
+          l.querySelector(".lk-icon").textContent = i + 1;
+        }
+      });
+      lns.forEach((ln, i) => ln.classList.toggle("done", i < si));
+
+      if (si === steps.length - 1) {
+        nextBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M17 11V7a5 5 0 00-10 0v4"/><rect x="3" y="11" width="18" height="11" rx="2"/></svg> Submit';
+        nextBtn.classList.add("gold");
+      } else {
+        nextBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M17 11V7a5 5 0 00-10 0v4"/><rect x="3" y="11" width="18" height="11" rx="2"/></svg> Unlock Next';
+        nextBtn.classList.remove("gold");
+      }
+
+      updateMobileProgress();
+
+    }
+
+    // Step validation (lightweight, without touching Mautic submit behavior)
+    const stepFields = [
+      ["mauticform_input_adform_first_name", "mauticform_input_adform_business_identifier"],
+      ["mauticform_input_adform_industry", "mauticform_input_adform_country", "mauticform_input_adform_primary_objective", "mauticform_input_adform_timeline", "mauticform_input_adform_past_efforts"],
+      ["mauticform_input_adform_budget_tier"],
+      ["mauticform_input_adform_whatsapp_number", "mauticform_input_adform_email"],
+    ];
+
+    function isFilled(el) {
+      if (!el) return false;
+      const v = (el.value || "").trim();
+      return v.length > 0;
+    }
+
+    function validateCurrentStep() {
+      const ids = stepFields[si] || [];
+      for (const id of ids) {
+        const el = $(id);
+        // Budget step is driven by tier cards
+        if (id === "mauticform_input_adform_budget_tier") {
+          if (!selectedTier) return false;
+          return true;
+        }
+        if (!isFilled(el)) {
+          el?.focus?.();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    // Budget tier cards -> write into the hidden Mautic select field
+    const budgetSelect = $("mauticform_input_adform_budget_tier");
+    document.querySelectorAll(".tier").forEach(t => {
+      const r = t.querySelector('input[type="radio"]');
+      function selectTier() {
+        document.querySelectorAll(".tier").forEach(c => c.classList.remove("sel"));
+        t.classList.add("sel");
+        selectedTier = t.dataset.tier || "";
+        if (budgetSelect) budgetSelect.value = selectedTier;
+
+        if (selectedTier === "under1k") {
+          redir.classList.add("on");
+          // visually break chain like ad-form-v10
+          lks.forEach((lk, i) => { if (i > 2) { lk.classList.add("broke"); lk.querySelector(".lk-icon").innerHTML = SVG.x; } });
+          lns.forEach((ln, i) => { if (i > 1) ln.classList.add("broke"); });
+        } else {
+          redir.classList.remove("on");
+          lks.forEach((lk, i) => { if (i > 2) { lk.classList.remove("broke"); lk.querySelector(".lk-icon").textContent = i + 1; } });
+          lns.forEach((ln, i) => { if (i > 1) ln.classList.remove("broke"); });
+        }
+      }
+      t.addEventListener("click", (e) => {
+        if (e.target !== r) r.checked = true;
+        selectTier();
+      });
+      r.addEventListener("change", selectTier);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      hideToast();
+
+      if (!validateCurrentStep()) {
+        showToast("Please complete all fields.", "bad");
+        return;
+      }
+
+      // Disqualify on under1k like original UI
+      if (si === 2 && selectedTier === "under1k") {
+        showToast("Based on your budget, we're not the right fit yet.", "bad");
+        return;
+      }
+
+      if (si === steps.length - 1) {
+        trackFormComplete(steps.length);
+
+        // Trigger the REAL Mautic submit button (keeps Mautic JS behavior intact)
+        const realSubmit = $("mauticform_input_adform_submit");
+        if (realSubmit) realSubmit.click();
+        else form.submit();
+        return;
+      }
+
+      si++;
+      render();
+      trackFormRound(si + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    backBtn.addEventListener("click", () => {
+      hideToast();
+      if (si === 0) return;
+      si--;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    render();
+  </script>
+
+  <script type="text/javascript">
+    /** Mautic embed (unchanged) **/
+    if (typeof MauticSDKLoaded == 'undefined') {
+      var MauticSDKLoaded = true;
+      var head = document.getElementsByTagName('head')[0];
+      var script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://hub.xtrusio.org/media/js/mautic-form.js?v3fae479f';
+      script.onload = function () {
+        MauticSDK.onLoad();
+      };
+      head.appendChild(script);
+      var MauticDomain = 'https://hub.xtrusio.org';
+      var MauticLang = {
+        'submittingMessage': "Please wait..."
+      }
+    } else if (typeof MauticSDK != 'undefined') {
+      MauticSDK.onLoad();
+    }
+  </script>
+
+  <script>
+    // Show Mautic messages using the "toast" styling (optional, non-breaking)
+    (function () {
+      const err = $("mauticform_adform_error");
+      const msg = $("mauticform_adform_message");
+      const sync = () => {
+        if (err && err.textContent.trim()) err.classList.add("on"); else err && err.classList.remove("on");
+        if (msg && msg.textContent.trim()) msg.classList.add("on"); else msg && msg.classList.remove("on");
+      };
+      const obs = new MutationObserver(sync);
+      if (err) obs.observe(err, { childList: true, subtree: true });
+      if (msg) obs.observe(msg, { childList: true, subtree: true });
+      sync();
+    })();
+  </script>
+
+  <!-- imapro Tracker (inline — form mode) -->
+  <script>
+  (function(){
+    "use strict";
+    var PAGE_NAME=(document.title.split("|")[0]||"").trim();
+    var DEBUG=location.search.indexOf("debug=1")>-1;
+    function log(){if(DEBUG)console.log.apply(console,["%c[imTrack]","color:#f59e0b;font-weight:bold"].concat(Array.prototype.slice.call(arguments)))}
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:"im_page_context",page_type:"form",page_name:PAGE_NAME,page_path:location.pathname});
+    window.imTrack=function(eventName,params){
+      params=params||{};params.page_type="form";params.page_name=PAGE_NAME;
+      var dlObj={event:eventName};
+      for(var k in params){if(params.hasOwnProperty(k))dlObj[k]=params[k]}
+      window.dataLayer.push(dlObj);log(eventName,params);
+    };
+    var f={step:null,stepStart:Date.now(),submitted:false,total:4};
+    var sp=new URLSearchParams(location.search);
+    var utm={
+      utm_source:sp.get("utm_source")||sp.get("source")||"",
+      utm_medium:sp.get("utm_medium")||"",
+      utm_campaign:sp.get("utm_campaign")||sp.get("campaign")||"",
+      utm_content:sp.get("utm_content")||sp.get("ad")||""
+    };
+    function setupFormObs(){
+      var steps=document.querySelectorAll(".step,[data-step]");
+      if(steps.length)f.total=steps.length;
+      var startP={form_name:PAGE_NAME,step_total:f.total};
+      for(var u in utm){if(utm[u])startP[u]=utm[u]}
+      window.imTrack("form_start",startP);
+      new MutationObserver(function(){
+        var active=document.querySelector(".step.active,.step.on,[data-step].active,[data-step].on");
+        if(!active)return;
+        var sn=parseInt(active.getAttribute("data-step"))||(Array.prototype.indexOf.call(document.querySelectorAll(".step,[data-step]"),active)+1);
+        if(sn&&sn!==f.step){
+          if(f.step!==null)window.imTrack("form_step_complete",{form_name:PAGE_NAME,step_number:f.step,time_on_step_s:Math.round((Date.now()-f.stepStart)/1000)});
+          f.step=sn;f.stepStart=Date.now();
+          window.imTrack("form_step_view",{form_name:PAGE_NAME,step_number:sn,step_total:f.total});
+        }
+      }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+    }
+    // Intercept Mautic form submission
+    var _fetch=window.fetch;
+    window.fetch=function(){
+      var url=typeof arguments[0]==="string"?arguments[0]:"";
+      if(url.indexOf("form/submit")>-1&&!f.submitted){
+        f.submitted=true;
+        var subP={form_name:PAGE_NAME};
+        for(var u2 in utm){if(utm[u2])subP[u2]=utm[u2]}
+        window.imTrack("form_submit",subP);
+      }
+      return _fetch.apply(this,arguments);
+    };
+    var abandonFired=false;
+    function fireAbandon(){
+      if(abandonFired||f.submitted||!f.step||f.step<1)return;abandonFired=true;
+      window.imTrack("form_abandon",{form_name:PAGE_NAME,last_step:f.step,step_number:f.step,step_total:f.total,completion_pct:Math.round((f.step/f.total)*100)});
+    }
+    document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")fireAbandon()});
+    window.addEventListener("pagehide",fireAbandon);
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupFormObs);else setupFormObs();
+    log("Form tracker ready",{PAGE_NAME:PAGE_NAME});
+  })();
+  </script>
+
+</body>
+
+</html>
